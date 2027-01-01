@@ -1,0 +1,132 @@
+[
+  {
+    "name": "Productos NFC",
+    "size": "small",
+    "description": "Conecta con tus clientes en un toque y facilita que te encuentren y contacten.",
+    "tags": [
+      {
+        "title": "Tarjetas digitales"
+      },
+      {
+        "title": "Taps para redes"
+      },
+      {
+        "title": "Placas para reseñas"
+      }
+    ],
+    "desktop": {
+      "image": "/previews/kuroki-nfc-official-logo-preview.png",
+      "video": "/previews/kuroki-nfc-official-logo-hover.mp4"
+    },
+    "mobile": {
+      "image": "/previews/kuroki-nfc-official-logo-preview.png",
+      "video": "/previews/kuroki-nfc-official-logo-hover.mp4"
+    },
+    "href": "/#contacto",
+    "cta": "Consultar productos NFC"
+  },
+  {
+    "name": "Herramientas digitales",
+    "size": "medium",
+    "description": "Herramientas para recibir pedidos por WhatsApp, seguir el avance de los vehículos de tu taller y vender entradas para teatros y eventos.",
+    "tags": [
+      {
+        "title": "KUROKI Commerce"
+      },
+      {
+        "title": "KUROKI Motors"
+      },
+      {
+        "title": "KUROKI Tickets"
+      }
+    ],
+    "desktop": {
+      "image": "/previews/kuroki-digital-tools-lavender-subtle-preview.png",
+      "video": null
+    },
+    "mobile": {
+      "image": "/previews/kuroki-digital-tools-lavender-subtle-preview.png",
+      "video": null
+    },
+    "href": "/#contacto",
+    "cta": "Explorar herramientas"
+  },
+  {
+    "name": "Páginas web",
+    "size": "large",
+    "description": "Presenta lo que ofreces con una web a medida que facilite consultas, pedidos y nuevas oportunidades.",
+    "tags": [
+      {
+        "title": "Webs corporativas"
+      },
+      {
+        "title": "Tiendas online"
+      },
+      {
+        "title": "Webs para servicios"
+      }
+    ],
+    "desktop": {
+      "image": "/previews/kuroki-web-devices-air-preview.png",
+      "video": null
+    },
+    "mobile": {
+      "image": "/previews/kuroki-web-devices-air-preview.png",
+      "video": null
+    },
+    "href": "/servicios/landings/",
+    "cta": "Conocer el servicio"
+  },
+  {
+    "name": "Automatización e IA",
+    "size": "small",
+    "description": "Conecta tus herramientas, reduce tareas repetitivas y atiende consultas con agentes de IA.",
+    "tags": [
+      {
+        "title": "Flujos con n8n"
+      },
+      {
+        "title": "Integraciones"
+      },
+      {
+        "title": "Agentes para WhatsApp"
+      }
+    ],
+    "desktop": {
+      "image": "/previews/kuroki-automation-sage-subtle-preview.png",
+      "video": null
+    },
+    "mobile": {
+      "image": "/previews/kuroki-automation-sage-subtle-preview.png",
+      "video": null
+    },
+    "href": "/#automatizacion",
+    "cta": "Consultar automatización"
+  },
+  {
+    "name": "Software a medida",
+    "size": "medium",
+    "description": "Organiza tu operación con un sistema diseñado para los procesos y necesidades de tu equipo.",
+    "tags": [
+      {
+        "title": "Sistemas internos"
+      },
+      {
+        "title": "Paneles de gestión"
+      },
+      {
+        "title": "Inventario y ventas"
+      }
+    ],
+    "desktop": {
+      "image": "/previews/kuroki-software-bluegray-subtle-preview.png",
+      "video": null
+    },
+    "mobile": {
+      "image": "/previews/kuroki-software-bluegray-subtle-preview.png",
+      "video": null
+    },
+    "href": "/#software",
+    "cta": "Consultar mi sistema"
+  }
+]

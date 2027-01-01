@@ -1,4 +1,7 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+/* Scan application files only; local caches and reference assets are not templates. */
+@source "../";
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
@@ -99,7 +102,6 @@ body {
 }
 
 .header-logo__mark {
-  filter: hue-rotate(174deg) saturate(0.78) brightness(1.08);
   transition: opacity 220ms ease;
 }
 

@@ -29,7 +29,6 @@ const whatsappHref = `${contactConfig.whatsappHref}${hrefSeparator}text=${encode
     const button = document.querySelector<HTMLElement>("[data-whatsapp-float]");
     if (!button || button.dataset.ready) return;
     button.dataset.ready = "true";
-    const closingSections = Array.from(document.querySelectorAll<HTMLElement>("#contacto, footer"));
     const controller = new AbortController();
     let frame = 0;
     let idleTimer = 0;
@@ -37,11 +36,7 @@ const whatsappHref = `${contactConfig.whatsappHref}${hrefSeparator}text=${encode
     let scrollDirection: "up" | "down" | "idle" = "idle";
     const update = () => {
       frame = 0;
-      const atContact = closingSections.some(section => {
-        const rect = section.getBoundingClientRect();
-        return rect.top < window.innerHeight && rect.bottom > 0;
-      });
-      const visible = window.scrollY > 320 && !atContact && (scrollDirection !== "down" || document.activeElement === button);
+      const visible = window.scrollY > 320 && (scrollDirection !== "down" || document.activeElement === button);
       button.dataset.visible = String(visible);
       button.tabIndex = visible ? 0 : -1;
       button.setAttribute("aria-hidden", String(!visible));

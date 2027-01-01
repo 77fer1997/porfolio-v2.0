@@ -1,151 +1,115 @@
 ---
 import Container from "@shared/ui/Container.astro";
-
-const projects = [
-  {
-    category: "Web / Diseño / Desarrollo",
-    name: "Klipp Studio",
-    slug: "klipp",
-    description: "Web para presentar los servicios y el trabajo visual del estudio.",
-    scope: "Diseño web · Desarrollo responsive",
-    variant: "klipp",
-    transitionName: "project-klipp",
-    image: "/images/projects/project-klipp-devices.png",
-  },
-  {
-    category: "Software / Web",
-    name: "SMS Fortuna",
-    slug: "sms-fortuna",
-    description: "Landing y backoffice para administrar recargas y la operación del servicio SMS.",
-    scope: "Landing · Backoffice · Gestión de recargas",
-    variant: "sms",
-    transitionName: "project-sms-fortuna",
-    image: "/images/projects/project-sms-fortuna-devices.png",
-  },
-  {
-    category: "Dashboard / Inventario / Compras",
-    name: "El Pueblo",
-    slug: "el-pueblo",
-    description: "Un panel central para controlar ventas, stock y compras sin registros aislados.",
-    scope: "Dashboard · Inventario · Compras",
-    variant: "botica",
-    transitionName: "project-botica",
-    image: "/images/projects/project-botica-devices.png",
-  },
-  {
-    category: "Web / Servicios legales",
-    name: "Saúl Guzmán",
-    slug: "saul-guzman",
-    description: "Sitio profesional para presentar sus áreas de práctica y facilitar consultas legales.",
-    scope: "Diseño web · Desarrollo responsive · WhatsApp",
-    variant: "saul",
-    transitionName: "project-saul-guzman",
-    image: "/images/projects/project-saul-guzman-devices.png",
-  },
-] as const;
-
-const firstProjectRow = projects.slice(0, 2);
-const remainingProjects = projects.slice(2);
+import projects from "../../../../references/clay-project-assets.json";
 ---
-
-<section id="casos-de-exito" class="projects-section scroll-mt-24 py-24 text-white sm:py-32 lg:py-36">
-  <Container class="projects-container max-w-[1720px]">
-    <div class="project-section-heading">
-      <h2>Casos de éxito</h2>
-      <p>Diseño y tecnología, puestos en práctica.</p>
-    </div>
-
+<section id="casos-de-exito" class="projects-section scroll-mt-24">
+  <Container class="projects-container">
     <div class="project-editorial-list">
-      <div class="project-editorial-row project-editorial-row--pair">
-        {
-          firstProjectRow.map((project) => (
-            <article class:list={["project-editorial-item", `project-editorial-item--${project.variant}`]} data-project-card>
-              <a
-                href={`/casos-de-exito/${project.slug}/`}
-                class="project-editorial-link"
-                aria-label={`Ver caso ${project.name}`}
-                data-project-link
-              >
-                <span
-                  class:list={["project-cover", `project-cover--${project.variant}`]}
-                  data-project-visual
-                  style={`view-transition-name: ${project.transitionName};`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`Portada de ${project.name}`}
-                    width="1400"
-                    height="1050"
-                    loading="lazy"
-                    decoding="async"
-                    class="project-cover__image"
-                  />
-                  <span class="project-category">{project.category}</span>
-                </span>
-
-                <span class="project-editorial-meta" data-project-meta>
-                  <h3 data-project-meta-item>{project.name}</h3>
-                  <span data-project-meta-item>{project.description}</span>
-                  <small class="project-scope" data-project-meta-item>{project.scope}</small>
-                </span>
-
-                <span class="project-hover-cursor" aria-hidden="true">Ver caso</span>
-              </a>
-            </article>
-          ))
-        }
-      </div>
-
-      {
-        remainingProjects.map((project) => (
-          <div class:list={["project-editorial-row", "project-editorial-row--single", project.slug === "saul-guzman" && "project-editorial-row--saul"]}>
-            <article class:list={["project-editorial-item", `project-editorial-item--${project.variant}`]} data-project-card>
-              <a
-                href={`/casos-de-exito/${project.slug}/`}
-                class="project-editorial-link"
-                aria-label={`Ver caso ${project.name}`}
-                data-project-link
-              >
-                <span
-                  class:list={["project-cover", `project-cover--${project.variant}`]}
-                  data-project-visual
-                  style={`view-transition-name: ${project.transitionName};`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`Portada de ${project.name}`}
-                    width="1400"
-                    height="1050"
-                    loading="lazy"
-                    decoding="async"
-                    class="project-cover__image"
-                  />
-                  <span class="project-category">{project.category}</span>
-                </span>
-
-                <span class="project-editorial-meta" data-project-meta>
-                  <h3 data-project-meta-item>{project.name}</h3>
-                  <span data-project-meta-item>{project.description}</span>
-                  <small class="project-scope" data-project-meta-item>{project.scope}</small>
-                </span>
-
-                <span class="project-hover-cursor" aria-hidden="true">Ver caso</span>
-              </a>
-            </article>
-          </div>
-        ))
-      }
-
-      <div class="project-editorial-footer">
-        <a href="/casos-de-exito/" class="project-all-link">
-          Ver todos los casos de éxito
-          <span aria-hidden="true">&nearr;</span>
-        </a>
-      </div>
+      {projects.map((project, index) => (
+        <article id={["solucion-nfc", "solucion-herramientas", "solucion-web", "solucion-automatizacion", "solucion-software"][index]} style="scroll-margin-top: 96px" class:list={["project-editorial-item", "clay-project", `clay-project--${project.size}`, {"clay-project--offset": [1,3,7,9,13].includes(index), "clay-project--right": [5,11].includes(index)}]} data-project-card>
+          <a href={project.href} class="project-editorial-link" aria-label={`${project.cta}: ${project.name}`} data-project-link>
+            <span class="project-cover" data-project-visual>
+              <picture>
+                <source media="(max-width: 767px)" srcset={project.mobile.image} />
+                <img src={project.desktop.image} alt={project.name} class="project-cover__image" loading="lazy" />
+              </picture>
+              {project.desktop.video && <video class="clay-project-video" muted loop playsinline preload={index === 0 ? "auto" : "none"} poster={project.desktop.image}>
+                {project.mobile.video && <source media="(max-width: 767px)" src={project.mobile.video} type="video/mp4" />}
+                <source src={project.desktop.video} type="video/mp4" />
+              </video>}
+            </span>
+            <span class="project-editorial-meta" data-project-meta>
+              <h3 data-project-meta-item>{project.name}</h3>
+              <span data-project-meta-item>{project.description}</span>
+              <small class="project-scope" data-project-meta-item>{project.tags.map(tag => tag.title).join(" · ")}</small>
+              <span class="project-mobile-link">{project.cta} →</span>
+            </span>
+            <span class="project-hover-cursor" aria-hidden="true">{project.cta}</span>
+          </a>
+        </article>
+      ))}
     </div>
   </Container>
 </section>
-
+<script>
+  const initClayVideos = () => {
+    document.querySelectorAll<HTMLVideoElement>(".clay-project-video").forEach(video => {
+      if (video.dataset.ready) return;
+      video.dataset.ready = "true";
+      const link = video.closest("a");
+      if (video.closest(".clay-project:first-child")) {
+        let active = false;
+        let hold: ReturnType<typeof setTimeout> | undefined;
+        let reset: ReturnType<typeof setTimeout> | undefined;
+        const show = () => {
+          if (!active && !video.paused) video.pause();
+          if (active) return;
+          active = true;
+          clearTimeout(reset);
+          clearTimeout(hold);
+          video.dataset.visible = "false";
+          link?.removeAttribute("data-nfc-playing");
+          video.currentTime = 0;
+          hold = setTimeout(() => {
+            if (!active) return;
+            video.play().then(() => {
+              if (active) {
+                video.dataset.visible = "true";
+                link?.setAttribute("data-nfc-playing", "true");
+              }
+              else video.pause();
+            }).catch(() => {});
+          }, 800);
+        };
+        const hide = () => {
+          active = false;
+          clearTimeout(hold);
+          video.dataset.visible = "false";
+          link?.removeAttribute("data-nfc-playing");
+          reset = setTimeout(() => {
+            if (active) return;
+            video.pause();
+            video.currentTime = 0;
+          }, 1400);
+        };
+        link?.addEventListener("pointerenter", show);
+        link?.addEventListener("pointerleave", hide);
+        link?.addEventListener("focusin", show);
+        link?.addEventListener("focusout", hide);
+        let observer: IntersectionObserver | undefined;
+        if (matchMedia("(hover: none)").matches) {
+          observer = new IntersectionObserver(entries => entries.forEach(entry => {
+            if (entry.isIntersecting) show();
+            else hide();
+          }), { threshold: .3 });
+          observer.observe(video);
+        }
+        document.addEventListener("astro:before-swap", () => {
+          active = false;
+          clearTimeout(hold);
+          clearTimeout(reset);
+          observer?.disconnect();
+          video.pause();
+        }, { once: true });
+        return;
+      }
+      link?.addEventListener("pointerenter", () => video.play().catch(() => {}));
+      link?.addEventListener("pointerleave", () => video.pause());
+      link?.addEventListener("focusin", () => video.play().catch(() => {}));
+      link?.addEventListener("focusout", () => video.pause());
+      if (matchMedia("(hover: none)").matches) {
+        const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }), { threshold: .3 });
+        observer.observe(video);
+        document.addEventListener("astro:before-swap", () => observer.disconnect(), { once: true });
+      }
+    });
+  };
+  initClayVideos();
+  document.addEventListener("astro:page-load", initClayVideos);
+</script>
 <script>
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -331,4 +295,117 @@ const remainingProjects = projects.slice(2);
     .project-category { display: none; }
     .project-hover-cursor { display: none; }
   }
+  /* Project composition follows the measured Clay work-list proportions. */
+  .projects-section { background: #fff; color: #06070a; padding-block: 96px; }
+  :global(.projects-section .projects-container) { max-width: 1550px; padding-inline: 75px; }
+  .project-section-heading { margin-bottom: 48px; }
+  .project-section-heading h2 { color: #06070a; font-size: 30px; }
+  .project-section-heading p { color: #65666b; }
+  .project-editorial-list { display: flex; flex-wrap: wrap; gap: 0; padding: 0; margin-inline: -57px; }
+  .project-editorial-row { display: contents; }
+  .project-editorial-list .project-editorial-item { flex: 0 0 calc(50% - 114px); width: calc(50% - 114px); margin: 0 57px; padding-block: 48px; }
+  .project-editorial-list .project-editorial-item--sms { padding-top: 160px; }
+  .project-editorial-list .project-editorial-item--botica { flex-basis: 80.1%; width: 80.1%; }
+  .project-editorial-list .project-editorial-item--saul { margin-left: auto; }
+  .project-editorial-link { gap: 24px; }
+  .project-cover { background: #f2f2f4; }
+  .project-cover--klipp { aspect-ratio: 1; }
+  .project-cover--sms, .project-cover--saul { aspect-ratio: 4 / 5; }
+  .project-cover--botica { aspect-ratio: 2704 / 1520; }
+  .project-cover .project-cover__image { top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .project-cover::after { display: none; }
+  .project-category { display: none; }
+  .project-editorial-meta { max-width: none; padding: 0; gap: 8px; }
+  .project-editorial-meta h3 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em; color: #06070a; }
+  .project-editorial-meta > span { max-width: none; color: #06070a; font-size: 16px; line-height: 1.4; }
+  .project-editorial-link:hover .project-editorial-meta > span { color: #06070a; }
+  .project-scope { margin-top: 4px; font-size: 14px; color: #65666b; opacity: 0; transition: opacity 700ms cubic-bezier(.16,1,.3,1); }
+  .project-editorial-link:is(:hover,:focus-visible) .project-scope { opacity: 1; }
+  .project-editorial-meta > .project-mobile-link { display: none; }
+  .project-editorial-footer { flex: 0 0 100%; margin-top: 62px; }
+  .project-all-link { color: #06070a; border-color: #bcbcbc; }
+  @media (min-width: 1920px) {
+    :global(.projects-section .projects-container) { max-width: 1736px; padding-inline: 104px; }
+    .project-editorial-list { margin-inline: -63px; }
+    .project-editorial-list .project-editorial-item { flex-basis: calc(50% - 126px); width: calc(50% - 126px); margin-inline: 63px; padding-block: 60px; }
+    .project-editorial-list .project-editorial-item--sms { padding-top: 200px; }
+    .project-editorial-list .project-editorial-item--botica { flex-basis: 81.4%; width: 81.4%; }
+    .project-editorial-list .project-editorial-item--saul { margin-left: auto; }
+  }
+  @media (min-width: 768px) and (max-width: 1249px) {
+    :global(.projects-section .projects-container) { padding-inline: 40px; }
+    .project-editorial-list { margin-inline: -35.5px; }
+    .project-editorial-list .project-editorial-item { flex-basis: calc(50% - 71px); width: calc(50% - 71px); margin: 0 35.5px; padding-block: 40px; }
+    .project-editorial-list .project-editorial-item--sms { padding-top: 160px; }
+    .project-editorial-list .project-editorial-item--botica { flex-basis: 80.1%; width: 80.1%; }
+    .project-editorial-list .project-editorial-item--saul { margin-left: auto; }
+    .project-editorial-link { gap: 16px; }
+    .project-editorial-meta h3 { font-size: 20px; line-height: 25px; }
+    .project-editorial-meta > span { font-size: 14px; line-height: 1.4; }
+  }
+  @media (max-width: 767px) {
+    .projects-section { padding-block: 48px 64px; }
+    :global(.projects-section .projects-container) { padding-inline: 24px; }
+    .project-section-heading { padding: 0; margin-bottom: 16px; }
+    .project-section-heading h2 { font-size: 24px; }
+    .project-editorial-list { margin: 0; }
+    .project-editorial-list .project-editorial-item { flex-basis: 100%; width: 100%; margin: 0; padding: 24px 0 40px; }
+    .project-editorial-link { gap: 16px; }
+    .project-cover--botica { aspect-ratio: 4 / 5; }
+    .project-editorial-meta { padding: 0; }
+    .project-editorial-meta h3 { font-size: 20px; line-height: 25px; }
+    .project-editorial-meta > span { font-size: 14px; line-height: 1.4; }
+    .project-scope { opacity: 1; font-size: 12px; }
+    .project-editorial-meta > .project-mobile-link { display: inline-flex; width: fit-content; gap: 8px; margin-top: 10px; border-bottom: 1px solid #bcbcbc; padding-bottom: 4px; }
+    .project-editorial-footer { margin-top: 35px; }
+  }
+
+  .project-editorial-list .clay-project { flex-basis: calc(50% - 114px); width: calc(50% - 114px); }
+  .project-editorial-list .clay-project--large { flex-basis: 80.1%; width: 80.1%; }
+  .project-editorial-list .clay-project--offset { padding-top: 160px; }
+  .project-editorial-list .clay-project--right { margin-left: auto; }
+  @media (min-width: 1920px) {
+    .project-editorial-list .clay-project { flex-basis: calc(50% - 126px); width: calc(50% - 126px); }
+    .project-editorial-list .clay-project--large { flex-basis: 81.4%; width: 81.4%; }
+  }
+  .clay-project .project-cover { aspect-ratio: 1; }
+  .clay-project--medium .project-cover { aspect-ratio: 4 / 5; }
+  .clay-project--large .project-cover { aspect-ratio: 2704 / 1520; }
+  .clay-project-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s ease; }
+  .project-editorial-link:is(:hover,:focus-visible) .clay-project-video { opacity: 1; }
+  .clay-project:first-child .project-cover { overflow: hidden; isolation: isolate; perspective: 1200px; background: #f6f6f3; }
+  .clay-project:first-child .project-cover__image {
+    opacity: 1 !important;
+    transform: translateZ(0) scale(1) !important;
+    transform-origin: center;
+    transition: transform 1.4s cubic-bezier(.45,0,.2,1), filter 1.4s ease !important;
+  }
+  .clay-project:first-child [data-nfc-playing="true"] .project-cover__image {
+    transform: translateZ(-180px) scale(.86) !important;
+    filter: brightness(.86);
+  }
+  .clay-project:first-child .clay-project-video {
+    opacity: 1;
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(10%) scale(1.06);
+    transition: clip-path 1.4s cubic-bezier(.45,0,.2,1), transform 1.4s cubic-bezier(.45,0,.2,1);
+  }
+  .clay-project:first-child .clay-project-video[data-visible="true"] {
+    clip-path: inset(0);
+    transform: translateY(0) scale(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .clay-project:first-child .project-cover__image,
+    .clay-project:first-child .clay-project-video { transition: none !important; }
+  }
+  @media (min-width:768px) and (max-width:1249px) {
+    .project-editorial-list .clay-project { flex-basis: calc(50% - 71px); width: calc(50% - 71px); }
+    .project-editorial-list .clay-project--large { flex-basis: 80.1%; width: 80.1%; }
+  }
+  @media(max-width:767px) {
+    .project-editorial-list .clay-project { flex-basis:100%; width:100%; padding-top:24px; }
+    .clay-project--large .project-cover { aspect-ratio:4 / 5; }
+    .clay-project:nth-child(12) .project-cover { aspect-ratio:1; }
+  }
+  @media(hover:none) { .clay-project-video { opacity:1; } }
 </style>

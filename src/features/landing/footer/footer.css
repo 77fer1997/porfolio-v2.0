@@ -1,0 +1,37 @@
+.kuroki-footer { height: auto; overflow: visible; background: #0d0d0d; color: #f4f4f2; border-top: 1px solid #ffffff14; }
+.kf-wrap { width: calc(100% - clamp(48px, 8vw, 144px)); max-width: 1576px; margin-inline: auto; }
+.kf-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 40px 32px; border-bottom: 1px solid #ffffff1a; }
+.kf-logo { display: block; flex-shrink: 0; }
+.kf-logo img { display: block; width: 160px; height: auto; }
+.kf-top p { margin: 0; font-size: 13px; color: #a1a1a1; }
+.kf-details { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) 206px; gap: clamp(28px, 4vw, 64px); padding-block: 44px 48px; }
+.kf-details section, .kf-networks { min-width: 0; }
+.kuroki-footer h2 { margin: 0 0 20px; color: #939393; font-size: 11px; font-weight: 500; line-height: 1.5; letter-spacing: .1em; text-transform: uppercase; }
+.kf-email { display: flex; align-items: center; gap: 18px; width: fit-content; max-width: 100%; font-size: clamp(20px, 2.3vw, 34px); line-height: 1.4; letter-spacing: -.035em; }
+.kf-email span { font-size: .75em; color: #3dbddf; }
+.kf-phone { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 16px; color: #bdbdbd; }
+.kf-office address { color: #d0d0d0; font-size: 14px; line-height: 1.9; font-style: normal; }
+.kf-map { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; font-size: 13px; color: #a9a9a9; }
+.kf-bottom { display: flex; align-items: center; justify-content: space-between; gap: 24px; border-top: 1px solid #ffffff1a; padding-block: 18px; color: #858585; font-size: 11px; line-height: 1.7; }
+.kf-bottom p { margin: 0; }
+.kf-bottom a { display: inline-flex; align-items: center; min-height: 44px; gap: 12px; color: #bdbdbd; }
+.kuroki-footer a { text-decoration: none; transition: color 180ms ease; }
+.kuroki-footer a:hover { color: #3dbddf; }
+.kuroki-footer a:focus-visible { outline: 2px solid #3dbddf; outline-offset: 5px; }
+@media (max-width: 1000px) { .kf-details { grid-template-columns: minmax(0, 1.2fr) minmax(206px, 1fr); } .kf-contact { grid-column: 1 / -1; } .kf-email { font-size: 32px; } }
+@media (max-width: 600px) { .kf-top { align-items: flex-start; flex-direction: column; gap: 16px; padding-block: 32px 26px; } .kf-logo img { width: 144px; } .kf-top p { font-size: 11px; } .kf-details { grid-template-columns: 1fr; gap: 30px; padding-block: 30px 34px; } .kuroki-footer h2 { margin-bottom: 12px; } .kf-email { font-size: clamp(20px, 5.6vw, 30px); gap: 12px; letter-spacing: -.025em; } .kf-bottom { flex-wrap: wrap; gap: 4px 24px; padding-block: 18px 24px; } .kf-bottom > span { flex-basis: 100%; order: 3; } .kf-bottom a { margin-left: auto; } }
+@media (prefers-reduced-motion: reduce) { .kuroki-footer a { transition: none; } }
+.kf-bottom { padding-right: 88px; }
+
+.kf-networks { justify-self: end; text-align: right; }
+.kf-social-icons { display: flex; justify-content: flex-end; flex-wrap: nowrap; gap: 10px; }
+.kf-networks .kf-social-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 44px; gap: 0; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid #ffffff26; border-radius: 50%; color: #d0d0d0; line-height: 1; }
+.kf-social-icon svg { display: block; flex: none; width: 20px; height: 20px; }
+.kf-networks a.kf-social-icon:hover { color: #3dbddf; border-color: #3dbddf; }
+.kf-legal { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1.9fr) auto; align-items: start; gap: 24px; border-top: 1px solid #ffffff1a; padding-block: 28px; }
+.kuroki-footer .kf-legal h2 { margin: 4px 0 0; }
+.kf-legal-owner p { margin: 0; color: #a1a1a1; font-size: 12px; line-height: 1.8; }
+.kf-legal-owner .kf-legal-name { margin-bottom: 4px; color: #e6e6e6; font-size: 14px; font-weight: 500; }
+.kf-legal-email { display: inline-flex; align-items: center; min-height: 44px; color: #c0c0c0; font-size: 13px; overflow-wrap: anywhere; }
+@media (max-width: 1000px) { .kf-legal { grid-template-columns: 1fr 2fr; } .kf-legal-email { grid-column: 2; } }
+@media (max-width: 600px) { .kf-legal { grid-template-columns: 1fr; gap: 14px; padding-block: 26px; } .kf-legal-email { grid-column: auto; } }

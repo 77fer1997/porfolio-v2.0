@@ -1,8 +1,8 @@
 export const heroContent = {
-  eyebrow: "DISEÑO DIGITAL · AREQUIPA",
+  eyebrow: "CONSULTORA TECNOLÓGICA · AREQUIPA",
   description:
-    "Diseñamos webs, automatizaciones y sistemas a medida para reducir tareas repetitivas y ordenar el trabajo de tu negocio.",
-  primaryCta: "Conversemos por WhatsApp",
+    "Desde Arequipa, ayudamos a tu negocio a conectar con sus clientes y trabajar mejor con herramientas digitales y automatización.",
+  primaryCta: "Hablemos de tu negocio",
   secondaryCta: "Ver casos de éxito",
   supportText: "Web · Automatización · Software a medida",
   whatsappMessage: "Hola, quiero conversar sobre una solución digital para mi negocio.",

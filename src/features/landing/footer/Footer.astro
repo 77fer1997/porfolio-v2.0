@@ -1,40 +1,55 @@
 ---
-import { siteConfig } from "@shared/config/site.config";
 import { footerLinks } from "./footer.data";
+import { contactConfig } from "@shared/config/contact.config";
+import "./footer.css";
 ---
-<footer class="studio-footer">
-  <div class="footer-wrap">
-    <a class="footer-logo" href="/#inicio" aria-label="KUROKI inicio"><img src={siteConfig.logo} alt="KUROKI" width="200" height="40" loading="lazy" /></a>
-    {footerLinks.length > 0 && (
-      <nav class="footer-socials" aria-label="Redes sociales">
-        {footerLinks.map((link) => (
-          <a href={link.href} aria-label={link.label} target="_blank" rel="noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              {link.icon === "linkedin" && <path d="M5.2 8.7H2.6v12.1h2.6V8.7ZM3.9 7.5a1.6 1.6 0 1 0 0-3.2 1.6 1.6 0 0 0 0 3.2Zm5.6 1.2H7v12.1h2.6v-6c0-1.6.3-3.2 2.4-3.2 2.1 0 2.1 1.9 2.1 3.3v5.9h2.6v-6.6c0-3.3-.7-5.5-4.3-5.5-1.7 0-2.9.9-3.4 1.8h-.1V8.7Z" />}
-              {link.icon === "instagram" && <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.7" cy="6.5" r=".8" class="footer-socials__dot" /></>}
-              {link.icon === "github" && <path d="M12 2.8a9.2 9.2 0 0 0-2.9 18c.5.1.6-.2.6-.4v-1.6c-2.4.5-2.9-1-2.9-1-.4-1-.9-1.2-.9-1.2-.8-.6.1-.6.1-.6.9.1 1.3.9 1.3.9.8 1.3 2 1 2.5.8.1-.6.3-1 .6-1.2-1.9-.2-3.9-1-3.9-4.2 0-.9.3-1.6.9-2.2-.1-.2-.4-1.1.1-2.2 0 0 .7-.2 2.3.9a8 8 0 0 1 4.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.1.2 2 .1 2.2.6.6.9 1.3.9 2.2 0 3.2-2 4-3.9 4.2.3.3.6.8.6 1.6v2.3c0 .2.2.5.6.4a9.2 9.2 0 0 0-2.6-18Z" />}
-            </svg>
-          </a>
-        ))}
+<footer id="contacto" class="kuroki-footer">
+  <div class="kf-wrap">
+    <div class="kf-top">
+      <a class="kf-logo" href="/#inicio" aria-label="KUROKI inicio"><img src="/images/brand/logo-kuroki-dark.png" alt="KUROKI" width="200" height="40" loading="lazy" /></a>
+      <p>Consultora tecnológica · Arequipa, Perú</p>
+    </div>
+    <div class="kf-details">
+      <section class="kf-contact" aria-labelledby="kf-contact-title">
+        <h2 id="kf-contact-title">Escríbenos</h2>
+        <a class="kf-email" href={`mailto:${contactConfig.email}`}>{contactConfig.email}</a>
+        <a class="kf-phone" href="tel:+51938346690">{contactConfig.whatsappLabel}</a>
+      </section>
+      <section class="kf-office" aria-labelledby="kf-office-title">
+        <h2 id="kf-office-title">Nuestra oficina</h2>
+        <address>Calle La Merced 125, oficina 111<br />Centro Comercial Unicentro<br />Arequipa, Perú</address>
+        <a class="kf-map" href="https://maps.app.goo.gl/LDisYaGA79NDsv2w9" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+      </section>
+      <nav class="kf-networks" aria-label="Redes sociales">
+        <h2>Conecta con KUROKI</h2>
+        <div class="kf-social-icons">
+          {footerLinks.map((link) => {
+            const Tag = link.href ? "a" : "span";
+            return <Tag class="kf-social-icon" href={link.href || undefined} target={link.href ? "_blank" : undefined} rel={link.href ? "noopener noreferrer" : undefined} aria-label={link.label} role={link.href ? undefined : "img"} title={link.href ? link.label : `${link.label}: enlace pendiente`}>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                {link.icon === "tiktok" && <path d="M16.6 3c.3 2.5 1.7 4 4 4.2v3a8.8 8.8 0 0 1-4-1.2v6.4a6 6 0 1 1-5.1-5.9v3.1a2.9 2.9 0 1 0 2 2.8V3h3.1Z" fill="currentColor" />}
+                {link.icon === "instagram" && <><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></>}
+                {link.icon === "facebook" && <path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5H17V3.9a19 19 0 0 0-2.3-.1c-2.4 0-4 1.4-4 4V10H8v3h2.7v8H14Z" fill="currentColor" />}
+                {link.icon === "linkedin" && <><rect x="3" y="9" width="4" height="12" rx=".5" fill="currentColor" /><circle cx="5" cy="5" r="2" fill="currentColor" /><path d="M10 9h4v1.6c.6-1.1 1.7-1.9 3.3-1.9 3.1 0 3.7 2 3.7 4.8V21h-4v-6.7c0-1.3 0-2.8-1.6-2.8-1.5 0-1.5 1.5-1.5 2.7V21H10V9Z" fill="currentColor" /></>}
+              </svg>
+            </Tag>;
+          })}
+        </div>
       </nav>
-    )}
-    <p class="footer-copy">&copy; {new Date().getFullYear()} KUROKI</p>
+    </div>
+    <section class="kf-legal" aria-labelledby="kf-legal-title">
+      <h2 id="kf-legal-title">Información legal</h2>
+      <div class="kf-legal-owner">
+        <p class="kf-legal-name">Luis Fernando Calcina Ticlla</p>
+        <p>Titular del negocio KUROKI y responsable de los servicios.</p>
+        <p>Persona natural con negocio en Perú.</p>
+      </div>
+      <a class="kf-legal-email" href="mailto:admin@kuroki.com.pe">admin@kuroki.com.pe</a>
+    </section>
+    <div class="kf-bottom">
+      <p>&copy; {new Date().getFullYear()} KUROKI</p>
+      <span>Presentes en cada versión de tu negocio.</span>
+
+    </div>
   </div>
 </footer>
-<style>
-  .studio-footer { background: #0d0d0d; color: #aeb9c6; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-block: 26px; }
-  .footer-wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: clamp(24px, 4vw, 56px); width: calc(100% - clamp(48px, 8vw, 144px)); max-width: 1576px; margin-inline: auto; }
-  .footer-logo { display: block; width: fit-content; }
-  .footer-logo img { display: block; width: 142px; height: auto; filter: hue-rotate(174deg) saturate(0.78) brightness(1.08); }
-  .footer-socials { display: flex; align-items: center; gap: 18px; }
-  .footer-socials a { display: grid; width: 44px; height: 44px; place-items: center; color: #aeb9c6; transition: color 200ms ease; }
-  .footer-socials svg { width: 19px; height: 19px; fill: currentColor; }
-  .footer-socials a:has(rect) svg { fill: none; stroke: currentColor; stroke-width: 1.7; }
-  .footer-socials__dot { fill: currentColor; stroke: none; }
-  .footer-copy { margin: 0; color: #8290a1; font-size: 12px; line-height: 1.5; white-space: nowrap; }
-  a { color: inherit; text-decoration: none; }
-  a:hover { color: #3dbddf; }
-  a:focus-visible { outline: 2px solid #3dbddf; outline-offset: 5px; }
-  @media (max-width: 767px) { .studio-footer { padding-block: 22px; } .footer-wrap { grid-template-columns: 1fr auto; gap: 16px; } .footer-logo img { width: 124px; } .footer-socials { grid-column: 1 / -1; grid-row: 2; } .footer-copy { grid-column: 2; grid-row: 1; } }
-  @media (prefers-reduced-motion: reduce) { .footer-socials a { transition: none; } }
-</style>

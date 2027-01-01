@@ -1,85 +1,51 @@
 ---
-const services = [
+import './needs-guide.css';
+const needs = [
   {
-    id: "web", number: "01", label: "PÁGINAS WEB Y CATÁLOGOS DIGITALES",
-    title: "Presenta lo que ofreces. Facilita consultas y compras.",
-    description: "Creamos páginas web y catálogos digitales para presentar tus servicios o productos y facilitar consultas o compras. Organizamos cada sección según lo que tus clientes necesitan saber para decidir.",
-    includes: ["Landing pages y sitios corporativos", "Catálogos digitales y tiendas online", "Diseño adaptable a celulares y computadoras"],
-    href: "#contacto", cta: "Conversemos sobre tu web o catálogo",
+    number: "01", id: "conexion", title: "Conectar con tus clientes",
+    description: "Facilita que conozcan tu negocio, guarden tu contacto, te sigan o dejen una reseña.",
+    links: [
+      { label: "Productos NFC", href: "#solucion-nfc" },
+      { label: "Páginas web", href: "/servicios/landings/" },
+    ],
   },
   {
-    id: "automatizacion", number: "02", label: "AUTOMATIZACIÓN E IA",
-    title: "Automatiza tareas. Responde consultas por WhatsApp.",
-    description: "Con n8n conectamos tus herramientas y automatizamos tareas para reducir el trabajo manual. También desarrollamos agentes de IA para WhatsApp que atienden consultas según las necesidades de tu negocio.",
-    includes: ["Integración de herramientas con n8n", "Automatización de tareas y notificaciones", "Agentes de IA para WhatsApp"],
-    href: "#contacto", cta: "Conversemos sobre tu proceso",
+    number: "02", id: "web", title: "Vender por internet",
+    description: "Presenta tu oferta y facilita los pedidos por WhatsApp o la venta de entradas para tus eventos.",
+    links: [
+      { label: "Herramientas digitales", href: "#solucion-herramientas" },
+      { label: "Páginas web", href: "/servicios/landings/" },
+    ],
   },
   {
-    id: "software", number: "03", label: "SISTEMAS A MEDIDA",
-    title: "Herramientas diseñadas para la forma en que trabaja tu equipo.",
-    description: "Desarrollamos paneles y sistemas que se ajustan a tus procesos, desde inventario, ventas y compras hasta herramientas internas para tu equipo.",
-    includes: ["Paneles de administración", "Inventario, ventas y compras", "Herramientas para tu equipo"],
-    href: "#contacto", cta: "Definir mi proyecto",
+    number: "03", id: "software", title: "Organizar tu operación",
+    description: "Reduce tareas repetitivas y lleva el control de tus procesos con herramientas que se adapten a tu equipo.",
+    links: [
+      { label: "Automatización e IA", href: "#solucion-automatizacion" },
+      { label: "Software a medida", href: "#solucion-software" },
+    ],
   },
 ];
 ---
-<section id="servicios" class="studio-services" aria-labelledby="services-title">
-  <div class="studio-wrap">
-    <header class="services-heading">
-      <div><p class="section-label">LO QUE HACEMOS</p><h2 id="services-title">De tu idea a una<br />solución que funciona.</h2></div>
-      <p class="services-heading__note">Webs para presentar tu oferta.<br />Automatización y sistemas para trabajar mejor.</p>
+<section id="servicios" class="needs-guide" aria-labelledby="needs-title">
+  <div class="needs-wrap">
+    <header class="needs-heading">
+      <p class="needs-label">POR DÓNDE EMPEZAR</p>
+      <h2 id="needs-title">¿Qué necesita hoy tu negocio?</h2>
+      <p>No necesitas saber qué tecnología elegir. Empieza por lo que quieres resolver.</p>
     </header>
-    <div class="services-list">
-      {services.map((service) => (
-        <article id={service.id} class="service-entry">
-          <div class="service-entry__copy">
-            <div class="service-entry__heading">
-              <p class="service-entry__label"><span>{service.number}</span>{service.label}</p>
-              <h3>{service.title}</h3>
-            </div>
-            <div class="service-entry__details">
-              <p class="service-entry__description">{service.description}</p>
-              <ul>{service.includes.map((item) => <li>{item === "Landing pages y sitios corporativos" ? <a href="/servicios/landings/" style="text-decoration: underline">Diseño de páginas web</a> : item}</li>)}</ul>
-              <a class="service-entry__action" href={service.href}>{service.cta}<span aria-hidden="true">&nearr;</span></a>
-            </div>
-          </div>
+    <div class="needs-grid">
+      {needs.map((need) => (
+        <article id={need.id} class="need-item">
+          {need.id === "software" && <span id="automatizacion" class="need-anchor" aria-hidden="true"></span>}
+          <span class="need-number" aria-hidden="true">{need.number}</span>
+          <h3>{need.title}</h3>
+          <p>{need.description}</p>
+          <ul aria-label={`Soluciones para ${need.title.toLowerCase()}`}>
+            {need.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
         </article>
       ))}
     </div>
   </div>
 </section>
-<style>
-  .studio-services { background: #fff; color: #171717; padding-block: 96px 40px; scroll-margin-top: 80px; }
-  .studio-wrap { width: calc(100% - clamp(48px, 8vw, 144px)); max-width: 1576px; margin-inline: auto; }
-  .services-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 64px; }
-  .section-label { margin: 0 0 24px; color: #126d84; font-size: 12px; font-weight: 600; line-height: 1.5; }
-  .services-heading h2 { margin: 0; font-size: 48px; line-height: 1.15; font-weight: 500; }
-  .services-heading__note { margin: 0 0 4px; color: #636363; font-size: 17px; line-height: 1.65; }
-  .service-entry { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 48px; border-top: 1px solid #17171726; scroll-margin-top: 96px; }
-  .service-entry__copy { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
-  .service-entry__heading { max-width: 560px; }
-  .service-entry__details { max-width: 720px; }
-  .service-entry__label { display: flex; gap: 20px; align-items: center; margin: 0 0 22px; font-size: 12px; font-weight: 600; color: #555; }
-  .service-entry__label span { color: #126d84; font-variant-numeric: tabular-nums; }
-  .service-entry h3 { margin: 0; font-size: 34px; line-height: 1.22; font-weight: 500; }
-  .service-entry__description { margin: 0; color: #555; font-size: 16px; line-height: 1.75; }
-  .service-entry ul { display: grid; gap: 8px; margin: 24px 0 28px; padding: 0; list-style: none; color: #454545; font-size: 14px; line-height: 1.5; }
-  .service-entry li { display: flex; align-items: baseline; gap: 12px; }
-  .service-entry li::before { content: ''; flex: 0 0 4px; width: 4px; height: 4px; background: #126d84; align-self: center; }
-  .service-entry__action { display: inline-flex; min-height: 44px; align-items: center; gap: 24px; color: #171717; font-size: 15px; font-weight: 500; text-decoration: none; border-bottom: 1px solid #17171770; padding-block: 8px; }
-  .service-entry__action span { color: #126d84; font-size: 22px; }
-  .service-entry__action:hover { border-color: #126d84; }
-  a:focus-visible { outline: 2px solid #126d84; outline-offset: 6px; }
-  @media (max-width: 1023px) { .service-entry__copy { gap: 36px; } .services-heading h2 { font-size: 40px; } .service-entry h3 { font-size: 28px; } }
-  @media (max-width: 767px) {
-    .studio-services { padding-block: 64px 24px; }
-    .services-heading { display: block; margin-bottom: 36px; }
-    .services-heading h2 { font-size: 32px; }
-    .services-heading__note { margin-top: 22px; font-size: 16px; }
-    .service-entry { padding-block: 36px; }
-    .service-entry__copy { grid-template-columns: 1fr; gap: 22px; }
-    .service-entry h3 { font-size: 28px; }
-    .service-entry__heading,
-    .service-entry__details { max-width: none; }
-  }
-</style>

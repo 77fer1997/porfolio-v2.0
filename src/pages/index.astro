@@ -1,7 +1,5 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { ContactSection } from "@features/landing/contact";
-import { FaqSection } from "@features/landing/faq";
 import { Footer } from "@features/landing/footer";
 import { Header } from "@features/landing/header";
 import { HeroSection } from "@features/landing/hero";
@@ -9,12 +7,9 @@ import LocationSection from "@features/landing/location/LocationSection.astro";
 import { ProcessSection } from "@features/landing/process";
 import { ProjectsSection } from "@features/landing/projects";
 import { ServicesSection } from "@features/landing/services";
-import SupportSection from "@features/landing/support/SupportSection.astro";
 import { TrustBar } from "@features/landing/trust";
 import { WhatsAppFloatingButton } from "@features/landing/whatsapp";
-import { faqItems } from "@features/landing/faq/faq.data";
 import {
-  faqJsonLd,
   organizationJsonLd,
   professionalServiceJsonLd,
   serviceJsonLd,
@@ -30,10 +25,7 @@ import {
     <TrustBar />
     <ServicesSection />
     <ProcessSection />
-    <SupportSection />
-    <FaqSection />
     <LocationSection />
-    <ContactSection />
   </main>
   <WhatsAppFloatingButton />
   <Footer />
@@ -41,5 +33,4 @@ import {
   <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(professionalServiceJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceJsonLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd(faqItems))} />
 </BaseLayout>
